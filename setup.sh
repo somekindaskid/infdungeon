@@ -101,6 +101,8 @@ fn fit_camera()->Camera2D{
  let sw=screen_width().max(1.);let sh=screen_height().max(1.);let scale=(sw/W).min(sh/H);
  let vw=(W*scale).round().max(1.) as i32;let vh=(H*scale).round().max(1.) as i32;
  let mut c=Camera2D::from_display_rect(Rect::new(0.,0.,W,H));
+ // Direct-to-screen cameras invert Y internally; keep logical Y increasing downward.
+ c.zoom.y=2.0/H;
  c.viewport=Some((((sw-vw as f32)*0.5).round() as i32,((sh-vh as f32)*0.5).round() as i32,vw,vh));c
 }
 fn enemy_art(m:&Mob,p:Vec2,t:f32){
